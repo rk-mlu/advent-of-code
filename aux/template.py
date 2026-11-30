@@ -10,7 +10,17 @@ def parsing(data):
     return data.splitlines()
 
 
-def main():
+def part1(data):
+    # Solve part 1 using the parsed input.
+    return 0
+
+
+def part2(data):
+    # Solve part 2 using the parsed input.
+    return 0
+
+
+def read_input():
     parser = argparse.ArgumentParser(description=__doc__)
     parser.add_argument(
         "--input",
@@ -28,22 +38,18 @@ def main():
     import aoc
 
     if args.input is None:
-        data = aoc.dl_data(int(day_name[3:]), int(year), day_dir / "input1.txt")
-    else:
-        input_path = day_dir / args.input
-        if not input_path.is_file():
-            parser.error(f"Input file not found: {input_path}")
-        data = aoc.get_input(input_path)
+        return aoc.dl_data(int(day_name[3:]), int(year), day_dir / "input1.txt")
 
-    lines = parsing(data)
+    input_path = day_dir / args.input
+    if not input_path.is_file():
+        parser.error(f"Input file not found: {input_path}")
+    return aoc.get_input(input_path)
 
-    # Part I
-    ans1 = 0
-    print(f'Answer to part 1: {ans1}')
 
-    # Part II
-    ans2 = 0
-    print(f'Answer to part 2: {ans2}')
+def main():
+    data = parsing(read_input())
+    print(f"Answer to part 1: {part1(data)}")
+    print(f"Answer to part 2: {part2(data)}")
 
 
 if __name__ == "__main__":

@@ -38,8 +38,11 @@ mkdir -p 2026/day01
 cp aux/template.py 2026/day01/day01.py
 ```
 
-The template gets the year and day from the directory names. To try a local
-example, save it as `2026/day01/example.txt` and run:
+The template gets the year and day from the directory names. For each puzzle,
+edit `parsing()`, `part1()`, and `part2()`. Both parts receive the same parsed
+input and return their answers.
+
+To try a local example, save it as `2026/day01/example.txt` and run:
 
 ```sh
 uv run --locked python 2026/day01/day01.py --input example.txt
