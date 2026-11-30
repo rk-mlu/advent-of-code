@@ -161,3 +161,4 @@ cython_debug/
 
 input0.txt
 input1.txt
+example*.txt
