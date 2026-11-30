@@ -9,6 +9,54 @@ The design of the puzzle and the puzzle inputs are the work of Eric Wastl.
 
 The solution (attempts) found in this repository are all written in Python.
 
+## Setup
+
+Install [uv][uv], then clone the repository and sync the locked dependencies:
+
+```sh
+git clone https://github.com/rk-mlu/advent-of-code.git
+cd advent-of-code
+uv sync --locked
+```
+
+uv uses Python 3.14 by default and installs it if needed. There is no need to
+activate the virtual environment. Run scripts with `uv run --locked python`.
+Older solutions often expect to be run from their own day directory, for example:
+
+```sh
+cd 2025/day01
+uv run --locked python day01.py
+```
+
+## Start a new puzzle
+
+From the repository root, copy `aux/template.py` into the new day directory:
+
+```sh
+mkdir -p 2026/day01
+cp aux/template.py 2026/day01/day01.py
+```
+
+The template gets the year and day from the directory names. To try a local
+example, save it as `2026/day01/example.txt` and run:
+
+```sh
+uv run --locked python 2026/day01/day01.py --input example.txt
+```
+
+`--input` accepts an absolute path or a path relative to the day directory and
+works offline. For the personal input, run:
+
+```sh
+uv run --locked python 2026/day01/day01.py
+```
+
+The script reads `input1.txt` from the day directory if present. Otherwise,
+[`aocd`][aoc-data] gets the input and the script saves it there. For downloads,
+set `AOC_SESSION` or put your Advent of Code session cookie in
+`~/.config/aocd/token`. Keep the cookie and any downloaded inputs or copied
+examples out of Git.
+
 ## Some useful tools or interesting references
 
 - [Eric Wastl - Advent of Code: Behind the Scenes][YT] (on YouTube)
@@ -22,3 +70,4 @@ The solution (attempts) found in this repository are all written in Python.
 [YT]: https://youtu.be/_oNOTknRTSU?si=dBQzvb_zRTchN-G8
 [aoc-charts]: https://github.com/jeroenheijmans/advent-of-code-charts
 [aoc-data]: https://github.com/wimglenn/advent-of-code-data
+[uv]: https://docs.astral.sh/uv/getting-started/installation/

@@ -7,9 +7,9 @@ def dl_data(day, year, fname="input1.txt"):
     if not os.path.isfile(fname):
         try :
             from aocd import get_data
-        except :
+        except ImportError:
             logging.error("Import of get_data from _aocd_ failed.")
-            logging.error("Run 'pip install advent-of-code-data' to install aocd.")
+            logging.error("Run 'uv sync --locked' and start the solution with 'uv run'.")
             raise 
 
         print(f"Downloading input for day {day} of year {year}...")

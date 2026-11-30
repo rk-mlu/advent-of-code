@@ -1,0 +1,16 @@
+[project]
+name = "advent-of-code"
+version = "0.1.0"
+description = "Python solutions for Advent of Code"
+readme = "readme.md"
+requires-python = ">=3.10"
+dependencies = [
+    "advent-of-code-data>=2.0.1",
+    "matplotlib",
+    "numpy",
+    "scipy>=1.10.0",
+    "sympy>=1.9",
+]
+
+[tool.uv]
+package = false
