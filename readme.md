@@ -19,8 +19,9 @@ cd advent-of-code
 uv sync --locked
 ```
 
-uv uses Python 3.14 by default and installs it if needed. There is no need to
-activate the virtual environment. Run scripts with `uv run --locked python`.
+The project requires Python 3.11.5 or newer. uv uses Python 3.14 by default and
+installs it if needed. There is no need to activate the virtual environment.
+Run scripts with `uv run --locked python`.
 Older solutions often expect to be run from their own day directory, for example:
 
 ```sh

@@ -3,7 +3,7 @@ name = "advent-of-code"
 version = "0.1.0"
 description = "Python solutions for Advent of Code"
 readme = "readme.md"
-requires-python = ">=3.10"
+requires-python = ">=3.11.5"
 dependencies = [
     "advent-of-code-data>=2.0.1",
     "matplotlib",
@@ -14,3 +14,8 @@ dependencies = [
 
 [tool.uv]
 package = false
+# Security fixes for transitive dependencies of matplotlib and beautifulsoup4.
+constraint-dependencies = [
+    "pillow>=13.0.0",
+    "soupsieve>=4.1.3",
+]
