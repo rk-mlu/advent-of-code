@@ -31,28 +31,30 @@ uv run --locked python day01.py
 
 ## Start a new puzzle
 
-From the repository root, copy `aux/template.py` into the new day directory:
+From the repository root, run the generator with the year and day:
 
 ```sh
-mkdir -p 2026/day01
-cp aux/template.py 2026/day01/day01.py
+uv run --locked python aux/new_day.py 2026 2
 ```
+
+This copies `aux/template.py` to `2026/day02/main.py` and creates an empty local
+`2026/day02/example.txt`. Running it again leaves existing files untouched.
 
 The template gets the year and day from the directory names. For each puzzle,
 edit `parsing()`, `part1()`, and `part2()`. Both parts receive the same parsed
 input and return their answers.
 
-To try a local example, save it as `2026/day01/example.txt` and run:
+To try a local example, fill in `2026/day02/example.txt` and run:
 
 ```sh
-uv run --locked python 2026/day01/day01.py --input example.txt
+uv run --locked python 2026/day02/main.py --input example.txt
 ```
 
 `--input` accepts an absolute path or a path relative to the day directory and
 works offline. For the personal input, run:
 
 ```sh
-uv run --locked python 2026/day01/day01.py
+uv run --locked python 2026/day02/main.py
 ```
 
 The script reads `input1.txt` from the day directory if present. Otherwise,
