@@ -18,8 +18,11 @@ def main():
 
     try:
         template = (aux_dir / "template.py").read_bytes()
+        _, newline, body = template.partition(b"\n")
+        header = f'"""Advent of Code {args.year} -- Day {args.day:02d}."""'.encode("ascii")
+        solution = header + newline + body
         (repo_dir / day_dir).mkdir(parents=True, exist_ok=True)
-        for filename, contents in (("main.py", template), ("example.txt", b"")):
+        for filename, contents in (("main.py", solution), ("example.txt", b"")):
             path = day_dir / filename
             try:
                 with (repo_dir / path).open("xb") as file:
