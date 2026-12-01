@@ -1,6 +1,35 @@
-""" Advent of Code 2021-2023  -- Helper functions """
-import os.path
+"""Shared Advent of Code helpers."""
+
+import argparse
 import logging
+import os.path
+from pathlib import Path
+import re
+
+
+def read_input(script_path, *, description=None):
+    """Read the input selected on the command line for a day script."""
+    parser = argparse.ArgumentParser(description=description)
+    parser.add_argument(
+        "--input",
+        type=Path,
+        help="Read a local file instead of input1.txt. Relative paths start in the day directory.",
+    )
+    args = parser.parse_args()
+
+    day_dir = Path(script_path).resolve().parent
+    year, day_name = day_dir.parent.name, day_dir.name
+    if not re.fullmatch(r"[0-9]{4}/day(?:0[1-9]|1[0-9]|2[0-5])", f"{year}/{day_name}"):
+        parser.error("Copy the template into a YYYY/dayDD/ directory first.")
+
+    if args.input is None:
+        return dl_data(int(day_name[3:]), int(year), day_dir / "input1.txt")
+
+    input_path = day_dir / args.input
+    if not input_path.is_file():
+        parser.error(f"Input file not found: {input_path}")
+    return get_input(input_path)
+
 
 def dl_data(day, year, fname="input1.txt"):
 
