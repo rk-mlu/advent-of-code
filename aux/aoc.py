@@ -10,10 +10,18 @@ import re
 def read_input(script_path, *, description=None):
     """Read the input selected on the command line for a day script."""
     parser = argparse.ArgumentParser(description=description)
-    parser.add_argument(
+    inputs = parser.add_mutually_exclusive_group()
+    inputs.add_argument(
         "--input",
         type=Path,
         help="Read a local file instead of input1.txt. Relative paths start in the day directory.",
+    )
+    inputs.add_argument(
+        "--example",
+        dest="input",
+        action="store_const",
+        const=Path("example.txt"),
+        help="Read example.txt from the day directory.",
     )
     args = parser.parse_args()
 
