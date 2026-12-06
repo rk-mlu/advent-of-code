@@ -47,11 +47,12 @@ input and return their answers.
 To try a local example, fill in `2026/day02/example.txt` and run:
 
 ```sh
-uv run --locked python 2026/day02/main.py --input example.txt
+uv run --locked python 2026/day02/main.py --example
 ```
 
-`--input` accepts an absolute path or a path relative to the day directory and
-works offline. For the personal input, run:
+`--example` reads `example.txt` from the day directory. To use a different local
+file, pass `--input PATH` with an absolute path or a path relative to the day
+directory. Both options work offline. For the personal input, run:
 
 ```sh
 uv run --locked python 2026/day02/main.py

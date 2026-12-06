@@ -35,7 +35,7 @@ def main():
         parser.exit(1, f"Could not prepare puzzle: {error}\n")
 
     print("\nFrom the repository root, after filling in example.txt:")
-    print(f"uv run --locked python {(day_dir / 'main.py').as_posix()} --input example.txt")
+    print(f"uv run --locked python {(day_dir / 'main.py').as_posix()} --example")
 
 
 if __name__ == "__main__":
