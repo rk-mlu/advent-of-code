@@ -29,6 +29,11 @@ cd 2025/day01
 uv run --locked python day01.py
 ```
 
+As requested in the [Advent of Code FAQ][aoc-copying], puzzle inputs belong
+in local files. If an older script expects a file such as `input.txt` or
+`input1.txt`, download your own input from the puzzle page and save it under
+that name in the day directory.
+
 ## Start a new puzzle
 
 From the repository root, run the generator with the year and day:
@@ -74,6 +79,7 @@ examples out of Git.
 
 
 [aoc]: https://adventofcode.com/
+[aoc-copying]: https://adventofcode.com/about#faq_copying
 [YT]: https://youtu.be/_oNOTknRTSU?si=dBQzvb_zRTchN-G8
 [aoc-charts]: https://github.com/jeroenheijmans/advent-of-code-charts
 [aoc-data]: https://github.com/wimglenn/advent-of-code-data
